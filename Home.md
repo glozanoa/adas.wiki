@@ -1,6 +1,6 @@
 Welcome to the algorithms wiki!
 
-# Dependences
+# Dependencies
 * Boost (`Program Options` library)
 * C++ Compiler with `OpenMP` support (almost all)
 
@@ -8,10 +8,10 @@ Welcome to the algorithms wiki!
 There are several examples (in [tests](https://github.com/glozanoa/algorithms/tree/master/tests) directory) that show you how you can use developed algorithms and  data structures.
 
 ```
-EXAMPLES STRUCTURE
+TESTS DIRECTORY STRUCTURE
 |- base   # This directory contains examples of how to use defined data structures
 |- sort   # This directory contains examples of how to use sort algorithms
-|- seach  # This directory contains examples of how to use search algorithms
+|- search  # This directory contains examples of how to use search algorithms
 |- data   # This directory contains data to test algorithms efficiency
 ```
 
