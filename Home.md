@@ -1,4 +1,4 @@
-Welcome to the algorithms wiki!
+Welcome to the algorithms wiki! (ADD MORE INFO IF THERE IS TIME)
 
 # Dependencies
 * Boost (`Program Options` library)
@@ -9,16 +9,19 @@ There are several examples (in [tests](https://github.com/glozanoa/algorithms/tr
 
 ```
 TESTS DIRECTORY STRUCTURE
-|- base   # This directory contains examples of how to use defined data structures
-|- sort   # This directory contains examples of how to use sort algorithms
-|- search  # This directory contains examples of how to use search algorithms
-|- data   # This directory contains data to test algorithms efficiency
+|- base     # This directory contains examples of how to use defined data structures
+|- sort     # This directory contains examples of how to use sort algorithms
+|- search   # This directory contains examples of how to use search algorithms
+|- data     # This directory contains data to debug and test algorithms efficiency
+|- parallel # This directory contains examples of how to use multi-thread algorithms
 ```
 
 # Compilation
-* To compile all examples:
+
+* To compile a particular example:
+
 ```bash
-make all
+make EXAMPLE_NAME
 ```
 
 * To compile examples of `sort` algorithms:
@@ -30,15 +33,15 @@ make sort
 ```bash
 make search
 ```
+
 * To compile examples that test data structures:
 ```bash
 make base
 ```
 
-* To compile a particular example:
-
+* To compile all examples:
 ```bash
-make EXAMPLE_NAME
+make all
 ```
 
 # Utilities
