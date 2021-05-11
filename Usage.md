@@ -1,0 +1,129 @@
+There are several examples (in [test](https://github.com/glozanoa/adas/tree/master/test) directory) that show you how to use *algorithms* and *data structures* in `adas` library.
+
+```
+test
+|- algorithm
+| `|- sort
+|  | `|- serial       # Contains examples of serial sort algorithms
+|  |  |- multithread  # Contains examples of multi-thread sort algorithms
+|  |
+|  |- search
+|   `|- serial        # Contains examples of serial search algorithms
+|    |- multithread   # Contains examples of multi-thread search algorithms
+|   
+|- benchmarks         # Contains example to compare efficiency between multi-thread and serial algorithms
+|- ds                 # Contains examples of data structures
+```
+
+## Running some algorithms
+First of all, I going to create `build` directory in the root of `adas` directory and run `cmake` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide). Now I am ready to run some examples.
+
+### Serial insertion sort algorithm
+First, I have to compile `insert` algorithm, as follow:
+```bash
+# Now I am in ADA_REPOSITORY_ROOT/build directory
+make insertion
+```
+Then I will check what options this algorithm accept.
+```bash
+./test/insertion -h
+Options for serial insertion algorithm:
+  -h [ --help ]         Show help.
+  -i [ --input ] arg    Input file with unsorted numbers.
+  -v [ --verbose ]      Increase algorithm's verbosity.
+```
+So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for test purpose, because there is more efficient algorithms that sort numbers read from a file). Then I amd going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities]() guide for more details).
+
+```bash
+# I continue in ADA_REPOSITORY_ROOT/build directory
+python3 ../dgen/intgen.py -u 0 10 8 unsorted.txt
+```
+
+Finally, I am going to execute *insertion* sort algorithm.
+```bash
+./test/insertion -i unsorted.txt
+# You will have an output like this
+Elapsed time (insertion sorting algorithm) : 1.323e-06
+Sorted: 0 2 3 4 6 8 9 10 
+```
+
+But if you are interested in what process the algorithms do to sort the numbers, you can pass to it `-v` option to increase algorithm's verbosity.
+```bash
+./test/insertion -i unsorted.txt -v
+# You will have an output like this (step by step)
+3 9 6 8 4 0 10 2 
+3 6 9 8 4 0 10 2 
+3 6 8 9 4 0 10 2 
+3 4 6 8 9 0 10 2 
+0 3 4 6 8 9 10 2 
+0 3 4 6 8 9 10 2 
+0 2 3 4 6 8 9 10 
+Elapsed time (insertion sorting algorithm) : 4.3049e-05
+Sorted: 0 2 3 4 6 8 9 10 
+```
+
+
+### Multi-thread insertion sort algorithm
+To execute a multi-thread is very similar to execute a serial algorithm. But in this case you will supplied the number of threads.
+
+```bash
+# Executing multi-thread insertion algorithm using 3 thread
+make mt_insertion
+
+./test/mt_insertion -h
+Options for multi-thread insertion algorithm:
+  -h [ --help ]              Show help.
+  -i [ --input ] arg         Input file with unsorted numbers.
+  -v [ --verbose ]           Increase algorithm's verbosity.
+  -n [ --nthreads ] arg (=1) Number of threads
+ 
+./test/mt_insertion -i unsorted.txt -n 3 -v
+Thread 0: 3 9 
+Thread 1: 6 8 
+Thread 2: 0 2 4 10 
+merge: 3 6 8 9 0 0 0 0 
+merge: 0 2 3 4 6 8 9 10 
+Elapsed time (parallel insertion): : 0.000417701
+Sorted vector: 0 2 3 4 6 8 9 10
+```
+
+Well at this point you can use all other examples inside [test/algorithm](https://github.com/glozanoa/adas/tree/master/test/algorithm) directory and in a similar way you can use the examples inside [test/ds](https://github.com/glozanoa/adas/tree/master/test/ds) directory  (ADD CMAKE INSTRUCTIONS TO COMPILE EXAMPLES OF ds DIRECTORY). 
+
+
+### Running a benchmark
+
+I am sure that you are thinking, **Why even when I use multi-thread algorithms, these are more slow than serial algorithms?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)? 
+
+To do that I have written some benchmark to compare the execution time of serial with multi-thread algorithms.
+
+So, let's create `50K` random numbers and execute `bm_bubble` benchmark, that compare runtime execution of `serial bubble` algorithm with `multi-thread bubble` algorithm.
+
+```bash
+# I am still in ADA_REPOSITORY_ROOT/build directory
+# Generating 50K numbers between 0 and 100K
+python3 ../dgen/intgen.py -u 0 100000 50000 unsorted50K.txt
+
+# Compiling bm_bubble benchmark
+make bm_bubble
+
+./test/bm_bubble -h
+Options for bubble algorithm benchmark:
+  -h [ --help ]              Show help.
+  -i [ --input ] arg         Input file with unsorted numbers.
+  -o [ --output ] arg        File to write sorted numbers.
+  -v [ --verbose ]           Increase algorithm's verbosity.
+  -n [ --nthreads ] arg (=1) Number of threads
+```
+
+Now, to execute the the multi-thread bubble algorithm I am going to use 8 threads.
+
+```bash
+# This can take a while (for the serial algorithm)
+./test/bm_bubble -i unsorted50K.txt -o sorted50K_bubble.txt -n 8 
+Running serial bubble algorithm
+Elapsed time (serial bubble algorithm) : 29.0934
+Running multithread bubble algorithm with 8 threads
+Elapsed time (multithread bubble algorithm) : 0.70904
+Data was saved to sorted50K_bubble.txt
+```
+As you can see the multi-thread bubble algorithm is *super* more faster than the serial algorithm, so use multi-thread algorithms for `BIG` problems.
