@@ -13,3 +13,6 @@ Finally, if you want to compile examples using `Makefile` you should have instal
 ```bash
 mingw-get.exe install mingw32-make
 ```
+
+### Linux Users
+Simply install `boost`, `make` and `CMake` with your package manager.
