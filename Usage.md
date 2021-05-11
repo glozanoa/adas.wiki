@@ -90,7 +90,7 @@ Sorted vector: 0 2 3 4 6 8 9 10
 Well at this point you can use all other examples inside [test/algorithm](https://github.com/glozanoa/adas/tree/master/test/algorithm) directory and in a similar way you can use the examples inside [test/ds](https://github.com/glozanoa/adas/tree/master/test/ds) directory  (ADD CMAKE INSTRUCTIONS TO COMPILE EXAMPLES OF ds DIRECTORY). 
 
 
-### Running a benchmark
+## Running a benchmark
 
 I am sure that you are thinking, **Why even when I use multi-thread algorithms, these are more slow than serial algorithms?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)? 
 
