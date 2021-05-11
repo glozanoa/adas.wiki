@@ -31,6 +31,5 @@ make bm_bibubble
 And a executable file `bm_bibbuble` will be create inside the `test` directory. If you prefer compile all the tags you will run `make all`.
 
 
-**NOTE**:  (ADD MORE INFO FOR COMPILATION IN WINDOWS)
-
-If you are a windows user, you will replace `make` by `mingw-make.exe`.
+**NOTE**:
+* If you are a windows user, you will replace `make` by `mingw32-make.exe`. Check [dependency installation](https://github.com/glozanoa/adas/wiki/Dependencies) guide's section `Windows Users`
