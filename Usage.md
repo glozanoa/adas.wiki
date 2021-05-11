@@ -32,7 +32,7 @@ Options for serial insertion algorithm:
   -i [ --input ] arg    Input file with unsorted numbers.
   -v [ --verbose ]      Increase algorithm's verbosity.
 ```
-So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for test purpose, because there is more efficient algorithms that sort numbers read from a file). Then I amd going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities]() guide for more details).
+So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for test purpose, because there is more efficient algorithms that sort numbers read from a file). Then I amd going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
 
 ```bash
 # I continue in ADA_REPOSITORY_ROOT/build directory
