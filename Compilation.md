@@ -4,6 +4,7 @@ I suppose that you are in the root of `adas` repository.
 
 ```bash
 mkdir build && cd build
+# If your OS is windows, then run instead: cmake -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug --log-level=debug ..
 cmake -DCMAKE_BUILD_TYPE=Debug --log-level=debug .. 
 # You will have an output like this
 ... MORE OUTPUT
@@ -26,10 +27,15 @@ cmake -DCMAKE_BUILD_TYPE=Debug --log-level=debug ..
 As you can see the below output, it list some tags to compile with `make` to generate executables. 
 For example to compile `bm_bibubble` you run simply:
 ```bash
+# If your OS is windows, then run instead: mingw32-make.exe bm_bibubble
 make bm_bibubble
 ```
 And a executable file `bm_bibbuble` will be create inside the `test` directory. If you prefer compile all the tags you will run `make all`.
 
 
-**NOTE**:
-* If you are a windows user, you will replace `make` by `mingw32-make.exe`. Check [dependency installation](https://github.com/glozanoa/adas/wiki/Dependencies) guide's section `Windows Users`
+**NOTE**:  
+If you are a windows user, I suggest make an alias for `make` command, as follow:
+```bash
+Set-Alias -Name make -Value mingw32-make.exe
+```
+So you can now use `make` instead of `mingw32-make.exe`.
