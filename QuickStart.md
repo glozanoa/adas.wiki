@@ -16,15 +16,15 @@ test
 ```
 
 ## Running some examples
-First of all, I going to create `build` directory in the root of `adas` directory and run `cmake ..` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide for more details). Now I am ready to compile and run some examples.
+First of all, we are going to create `build` directory in the root of `adas` directory and run `cmake ..` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide for more details). Nowwe are ready to compile and run some examples.
 
 ### Serial insertion sort algorithm
-First, I have to compile `insertion` algorithm, as follow:
+First, we have to compile `insertion` algorithm, as follow:
 ```bash
 # Now I am in ADA_REPOSITORY_ROOT/build directory
 make insertion
 ```
-Then I will check what options this algorithm accepts.
+Then we will check what options this algorithm accepts.
 ```bash
 ./test/insertion -h
 Options for serial insertion algorithm:
@@ -32,7 +32,7 @@ Options for serial insertion algorithm:
   -i [ --input ] arg    Input file with unsorted numbers.
   -v [ --verbose ]      Increase algorithm's verbosity.
 ```
-So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there are more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique random numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
+So we have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there are more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique random numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
 
 ```bash
 # I continue in ADA_REPOSITORY_ROOT/build directory
