@@ -24,7 +24,7 @@ First, I have to compile `insert` algorithm, as follow:
 # Now I am in ADA_REPOSITORY_ROOT/build directory
 make insertion
 ```
-Then I will check what options this algorithm accept.
+Then I will check what options this algorithm accepts.
 ```bash
 ./test/insertion -h
 Options for serial insertion algorithm:
@@ -32,7 +32,7 @@ Options for serial insertion algorithm:
   -i [ --input ] arg    Input file with unsorted numbers.
   -v [ --verbose ]      Increase algorithm's verbosity.
 ```
-So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for test purpose, because there is more efficient algorithms that sort numbers read from a file). Then I amd going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
+So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there is more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
 
 ```bash
 # I continue in ADA_REPOSITORY_ROOT/build directory
@@ -92,7 +92,7 @@ Well at this point you can use all other examples inside [test/algorithm](https:
 
 ## Running a benchmark
 
-I am sure that you are thinking, **Why even when I use multi-thread algorithms, these are more slow than serial algorithms?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)? 
+I am sure that you are thinking, **Why even when I use multi-thread algorithms, these are more slow than serial algorithms?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)
 
 To do that I have written some benchmark to compare the execution time of serial with multi-thread algorithms.
 
@@ -101,7 +101,7 @@ So, let's create `50K` random numbers and execute `bm_bubble` benchmark, that co
 ```bash
 # I am still in ADA_REPOSITORY_ROOT/build directory
 # Generating 50K numbers between 0 and 100K
-python3 ../dgen/intgen.py -u 0 100000 50000 unsorted50K.txt
+python3 ../dgen/intgen.py 0 100000 50000 unsorted50K.txt
 
 # Compiling bm_bubble benchmark
 make bm_bubble
