@@ -32,7 +32,7 @@ Options for serial insertion algorithm:
   -i [ --input ] arg    Input file with unsorted numbers.
   -v [ --verbose ]      Increase algorithm's verbosity.
 ```
-So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there is more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [Adas's utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
+So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there is more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
 
 ```bash
 # I continue in ADA_REPOSITORY_ROOT/build directory
@@ -47,7 +47,7 @@ Elapsed time (insertion sorting algorithm) : 1.323e-06
 Sorted: 0 2 3 4 6 8 9 10 
 ```
 
-But if you are interested in what process the algorithms do to sort the numbers, you can pass to it `-v` option to increase algorithm's verbosity.
+But if you want see the execution of the algorithm `step by step` then you will pass `-v` option to increase algorithm's verbosity.
 ```bash
 ./test/insertion -i unsorted.txt -v
 # You will have an output like this (step by step)
@@ -64,7 +64,7 @@ Sorted: 0 2 3 4 6 8 9 10
 
 
 ### Multi-thread insertion sort algorithm
-To execute a multi-thread is very similar to execute a serial algorithm. But in this case you will supplied the number of threads.
+Execute a multi-thread algorithm is very similar to execute a serial algorithm. But in this case you will supplied the number of threads.
 
 ```bash
 # Executing multi-thread insertion algorithm using 3 thread
@@ -92,11 +92,13 @@ Well at this point you can use all other examples inside [test/algorithm](https:
 
 ## Running a benchmark
 
-I am sure that you are thinking, **Why even when I use multi-thread algorithms, this is more slow than the serial algorithm?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)
+I am sure that you are thinking, **Why even when I use a multi-thread algorithm, this is more slow than the serial algorithm?**.
 
-To do that I have written some benchmark to compare the execution time of serial with multi-thread algorithms.
+This happen because the parallel algorithm do more things (split, process and merge) than the serial algorithm. But what happens if we compare then solving a `BIG` problem (sorting 50K numbers).
 
-So, let's create `50K` random numbers and execute `bm_bubble` benchmark, that compare runtime execution of `serial bubble` algorithm with `multi-thread bubble` algorithm.
+To do that we have some `benchmarks` that compare the execution time of a serial algorithm with their multi-thread version.
+
+So, let's create `50K` random numbers and execute `bm_bubble` benchmark.
 
 ```bash
 # I am still in ADA_REPOSITORY_ROOT/build directory
@@ -115,7 +117,7 @@ Options for bubble algorithm benchmark:
   -n [ --nthreads ] arg (=1) Number of threads
 ```
 
-Now, to execute the the multi-thread bubble algorithm I am going to use 8 threads.
+I am going to use 8 threads in the multi-thread algorithm.
 
 ```bash
 # This can take a while (for the serial algorithm)
