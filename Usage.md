@@ -15,11 +15,11 @@ test
 |- ds                 # Contains examples of data structures
 ```
 
-## Running some algorithms
+## Running some examples
 First of all, I going to create `build` directory in the root of `adas` directory and run `cmake ..` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide for more details). Now I am ready to compile and run some examples.
 
 ### Serial insertion sort algorithm
-First, I have to compile `insert` algorithm, as follow:
+First, I have to compile `insertion` algorithm, as follow:
 ```bash
 # Now I am in ADA_REPOSITORY_ROOT/build directory
 make insertion
@@ -32,14 +32,14 @@ Options for serial insertion algorithm:
   -i [ --input ] arg    Input file with unsorted numbers.
   -v [ --verbose ]      Increase algorithm's verbosity.
 ```
-So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there is more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique unsorted numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
+So I have to pass `input` option ,which is the path to a file that store unsorted numbers (this is only for testing purpose, because there are more efficient algorithms that sort numbers stored in a file). Then, I am going to create 8 unique random numbers between 0 and 10 and save them in `unsorted.txt`file using adas' **utilities** (check [utilities](https://github.com/glozanoa/adas/wiki/Utilities) guide for more details).
 
 ```bash
 # I continue in ADA_REPOSITORY_ROOT/build directory
 python3 ../dgen/intgen.py -u 0 10 8 unsorted.txt
 ```
 
-Finally, I am going to execute *insertion* sort algorithm.
+After that, I am going to execute *insertion* sort algorithm.
 ```bash
 ./test/insertion -i unsorted.txt
 # You will have an output like this
@@ -47,7 +47,7 @@ Elapsed time (insertion sorting algorithm) : 1.323e-06
 Sorted: 0 2 3 4 6 8 9 10 
 ```
 
-But if you want see the execution of the algorithm `step by step` then you will pass `-v` option to increase algorithm's verbosity.
+But if you want to see the execution of the algorithm `step by step` then you have to pass `-v` option to increase algorithm's verbosity.
 ```bash
 ./test/insertion -i unsorted.txt -v
 # You will have an output like this (step by step)
@@ -67,7 +67,7 @@ Sorted: 0 2 3 4 6 8 9 10
 Execute a multi-thread algorithm is very similar to execute a serial algorithm. But in this case you will supplied the number of threads.
 
 ```bash
-# Executing multi-thread insertion algorithm using 3 thread
+# Compiling multi-thread insertion algorithm
 make mt_insertion
 
 ./test/mt_insertion -h
@@ -76,7 +76,8 @@ Options for multi-thread insertion algorithm:
   -i [ --input ] arg         Input file with unsorted numbers.
   -v [ --verbose ]           Increase algorithm's verbosity.
   -n [ --nthreads ] arg (=1) Number of threads
- 
+
+# Executing multi-thread insertion algorithm using 3 thread 
 ./test/mt_insertion -i unsorted.txt -n 3 -v
 Thread 0: 3 9 
 Thread 1: 6 8 
