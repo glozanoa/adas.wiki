@@ -16,7 +16,7 @@ test
 ```
 
 ## Running some algorithms
-First of all, I going to create `build` directory in the root of `adas` directory and run `cmake` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide). Now I am ready to run some examples.
+First of all, I going to create `build` directory in the root of `adas` directory and run `cmake ..` inside it (check [Compilation](https://github.com/glozanoa/adas/wiki/Compilation) guide). Now I am ready to run some examples.
 
 ### Serial insertion sort algorithm
 First, I have to compile `insert` algorithm, as follow:
