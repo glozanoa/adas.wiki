@@ -13,7 +13,7 @@ To compile examples using generated `Makefile` you must have installed MinGW's p
 ```bash
 mingw-get.exe install mingw32-make
 ```
-Some examples use `Program Option - boost` library, so you must have installed [Boost](https://www.boost.org/users/download/) library.
+Some examples use `Program Option - boost` library, so you must have installed [Boost](https://www.boost.org/users/download/) library. Check [Boost installation](https://github.com/glozanoa/adas/wiki/Boost) guide.
 
 ### Linux Users
 Install `g++` compiler, `boost`, `make` and `CMake` with your package manager.
