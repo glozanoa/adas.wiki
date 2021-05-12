@@ -161,9 +161,9 @@ As a examples of how to use adas' algorithms to sort customized data structure I
 So to do that I am going to create the class `Contact` and represent the phone-book with the `vector<Contact>` structure (perhaps there is a more efficient way of implement a phone-book, but this example is only for show you how to process customized data with algorithms of `adas` library).
 
 **Files in [test/phonebook](https://github.com/glozanoa/adas/tree/master/test/phonebook):**
-* [contact.hpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/contact.hpp) - Implementation of `Contact` class
-* [phone_book.cpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/phone_book.cpp) - Source code to manipulate phone-book
-* **ca500.7z** - Data to test our algorithm
+* [contact.hpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/contact.hpp) - Definition of `Contact` class
+* [phone_book.cpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/phone_book.cpp) - Source code to manipulate phone-book data structure
+* [ca-500.csv](https://github.com/glozanoa/adas/blob/master/test/phonebook/ca-500.csv) - Data to test our algorithm
 
 #### Analyzing `phone_book.cpp` code
 COMMING SOON
