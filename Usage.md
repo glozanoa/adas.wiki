@@ -88,7 +88,7 @@ Elapsed time (parallel insertion): : 0.000417701
 Sorted vector: 0 2 3 4 6 8 9 10
 ```
 
-Well at this point you can use all other examples inside [test/algorithm](https://github.com/glozanoa/adas/tree/master/test/algorithm) directory and in a similar way you can use the examples inside [test/ds](https://github.com/glozanoa/adas/tree/master/test/ds) directory  (ADD CMAKE INSTRUCTIONS TO COMPILE EXAMPLES OF ds DIRECTORY). 
+In a similar way you can use all the other examples inside [test/algorithm](https://github.com/glozanoa/adas/tree/master/test/algorithm) directory.
 
 
 ## Running a benchmark
@@ -130,3 +130,46 @@ Elapsed time (multithread bubble algorithm) : 0.70904
 Data was saved to sorted50K_bubble.txt
 ```
 As you can see the multi-thread bubble algorithm is *super* more faster than the serial algorithm, so use multi-thread algorithms for `BIG` problems.
+
+
+## Processing customized data structures
+Well at this point you know how to compile and execute the algorithms in [test](https://github.com/glozanoa/adas/tree/master/test), but until now they only manipulate simple data structures (integers). But adas's algorithms were developed thinking in manipulate abstract data structures.
+
+Let me first explain you the general structure of the algorithms in `adas` library.
+
+* Almost every serial algorithms have the following structure:
+```c++
+   template<class Iterator>
+   void ALGORITHM_NAME(Iterator first, Iterator last, bool verbose)
+```  
+  
+* Almost every multi-thread algorithms have the following structure:
+```c++
+   template<class Iterator>
+   void ALGORITHM_NAME(Iterator first, Iterator last, unsigned int nthreads, bool verbose)
+``` 
+
+These algorithms process the elements between the range [first, last>, and for element I refer to any object with the operation `<` defined. So you can use these algorithm in an array, vector or list of objects.
+
+**NOTE:**  
+* In the case of `vector` and `list` **STL** containers you can user `begin` and `end` methods to pass as `first`and `last` arguments.
+* In the case of `array` you can pass pointers of array elements as `first` and `last` arguments.
+
+### Sorting a phone-book
+As a examples of how to use adas' algorithms to sort customized data structure I am going show you how to search a *contact* from the phone-book and also how to sort it. 
+
+So to do that I am going to create the class `Contact` and represent the phone-book with the `vector<Contact>` structure (perhaps there is a more efficient way of implement a phone-book, but this example is only for show you how to process customized data with algorithms of `adas` library).
+
+**Files in [test/phonebook](https://github.com/glozanoa/adas/tree/master/test/phonebook):**
+* [contact.hpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/contact.hpp) - Implementation of `Contact` class
+* [phone_book.cpp](https://github.com/glozanoa/adas/blob/master/test/phonebook/phone_book.cpp) - Source code to manipulate phone-book
+* **ca500.7z** - Data to test our algorithm
+
+#### Analyzing `phone_book.cpp` code
+COMMING SOON
+
+### Adas' data structures
+`Adas` library has several data structures that can be useful. These data structures support *templates* so you can use `any` kind of data inside them. And of course they can be used together with adas' algorithms.
+
+##### List of Adas' data structures
+`Matrix<T>`, `Node<T>`, ... (ADD MORE DEVELOPED DS) 
