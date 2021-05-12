@@ -92,7 +92,7 @@ Well at this point you can use all other examples inside [test/algorithm](https:
 
 ## Running a benchmark
 
-I am sure that you are thinking, **Why even when I use multi-thread algorithms, these are more slow than serial algorithms?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)
+I am sure that you are thinking, **Why even when I use multi-thread algorithms, this is more slow than the serial algorithm?**. What if we compare them solving a `BIG` problem (sorting 50K numbers)
 
 To do that I have written some benchmark to compare the execution time of serial with multi-thread algorithms.
 
