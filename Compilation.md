@@ -5,7 +5,7 @@ I suppose that you are in the root of `adas` repository.
 ```bash
 mkdir build && cd build
 # If your OS is windows, then run instead: cmake -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug --log-level=debug ..
-cmake -DCMAKE_BUILD_TYPE=Debug --log-level=debug .. 
+cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_COMPILER_WALL=OFF --log-level=debug .. 
 # You will have an output like this
 ... MORE OUTPUT
 -- Multi-thread algorithm examples labels
