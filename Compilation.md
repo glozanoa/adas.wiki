@@ -8,15 +8,15 @@ mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Debug --log-level=debug .. 
 # You will have an output like this
 ... MORE OUTPUT
--- Compiling multi-thread algorithm examples
+-- Multi-thread algorithm examples labels
 -- Adding mt_max_element executable
 -- Adding mt_min_element executable
 ... MORE OUTPUT
--- Compiling serial algorithms examples
+-- Serial algorithms examples labels
 -- Adding max_element executable
 -- Adding min_element executable
 ... MORE OUTPUT
--- Compiling benchmark tests
+-- Benchmark tests labels
 -- Adding bm_bibubble executable
 -- Adding bm_bubble executable
 -- Adding bm_insertion executable
