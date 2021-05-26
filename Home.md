@@ -1,4 +1,4 @@
-Welcome to the algorithms wiki!
+Welcome to adas wiki!
 
 ## Index
 * [Dependencies Installation](https://github.com/glozanoa/adas/wiki/Dependencies)
