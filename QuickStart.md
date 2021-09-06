@@ -173,3 +173,21 @@ COMMING SOON
 
 ##### List of Adas' data structures
 `Matrix<T>`, `Node<T>`, ... (ADD MORE DEVELOPED DS) 
+
+
+## Python interface
+### Installation
+```bash
+$ pip install pyadas
+```
+
+It will install a package called `adas`.
+
+* `adas.ds` : Module of data structures
+```python
+from adas.ds import SLList, SLNode
+# Importing SLList (single linked list) and SLNode (single linked node) data structures
+# NOTE: To get more information about the data structures use help function
+```
+
+* `adas.algorithm` : Module of algorithms
